@@ -105,6 +105,38 @@ function injectAnalytics(indexPath, headersPath) {
   console.log('• analytics: Plausible enabled');
 }
 
+// Set the editor's toolbar title (and optional title link) via data-* attributes
+// on the root element — host-configurable hooks exposed by the prebuilt build
+// (data-title in 2.2.1+, the title link in 2.2.2+). This changes no editor logic;
+// it only sets branding attributes the editor reads at mount.
+function injectTitle(indexPath) {
+  const title = process.env.EDITOR_TITLE || '{mcpdesc} Live Editor';
+  const url = process.env.EDITOR_TITLE_URL ?? 'https://mcpdesc.org';
+  const target = process.env.EDITOR_TITLE_URL_TARGET ?? '_blank';
+  const appearance = process.env.EDITOR_TITLE_LINK_APPEARANCE ?? 'plain';
+  let html = readFileSync(indexPath, 'utf8');
+  if (/<div id="root"[^>]*\sdata-title=/.test(html)) {
+    console.log('• title: already set, skipping');
+    return;
+  }
+  const attr = (name, value) =>
+    ` ${name}="${value.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"`;
+  let attrs = attr('data-title', title);
+  if (url) {
+    attrs +=
+      attr('data-title-url', url) +
+      attr('data-title-url-target', target) +
+      attr('data-title-link-appearance', appearance);
+  }
+  const next = html.replace('<div id="root">', `<div id="root"${attrs}>`);
+  if (next === html) {
+    console.warn('• title: <div id="root"> not found — skipping');
+    return;
+  }
+  writeFileSync(indexPath, next);
+  console.log(`• title: set to "${title}"${url ? ` → ${url}` : ''}`);
+}
+
 const editorDist = resolveEditorDist();
 console.log(`• editor build: ${editorDist}`);
 
@@ -122,6 +154,7 @@ const indexPath = resolve(distDir, 'index.html');
 if (!existsSync(indexPath)) {
   throw new Error('dist/index.html not found after copy — is the editor build valid?');
 }
+injectTitle(indexPath);
 injectAnalytics(indexPath, resolve(distDir, '_headers'));
 
 console.log('✓ build complete: dist/');

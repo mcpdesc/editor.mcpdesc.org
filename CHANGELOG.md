@@ -5,6 +5,34 @@ All notable changes to the hosting of the MCP Description Editor are documented 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.1] - 2026-09-10
+
+### Added
+
+- Toolbar title link: `scripts/build.mjs` now also injects `data-title-url`,
+  `data-title-url-target`, and `data-title-link-appearance` on the root element
+  (host-configurable hook added in editor `2.2.2`), making the title link to
+  `https://mcpdesc.org` (opens in a new tab, plain appearance). Overridable via
+  `EDITOR_TITLE_URL`, `EDITOR_TITLE_URL_TARGET`, and
+  `EDITOR_TITLE_LINK_APPEARANCE`.
+
+### Changed
+
+- Bump editor latest: 2.2.2
+
+## [0.4.0] - 2026-09-09
+
+### Added
+
+- Build-time toolbar title injection: `scripts/build.mjs` sets the editor's
+  `data-title` on the root element (host-configurable hook added in editor
+  `2.2.1`), defaulting to `{mcpdesc} Live Editor` and overridable via the
+  `EDITOR_TITLE` env var.
+
+### Changed
+
+- Bump editor latest: 2.2.1
+
 ## [0.3.2] - 2026-09-09
 
 ### Changed
