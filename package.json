@@ -11,6 +11,6 @@
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
-    "@cisco_open/mcptoolkit-editor-dist": "^2.2.2"
+    "@cisco_open/mcptoolkit-editor-dist": "^3.0.1"
   }
 }
