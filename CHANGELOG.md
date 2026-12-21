@@ -7,9 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-21
+
 ### Changed
 
-- Upgraded the editor to 3.0.1, which defaults to mcpdesc 0.9.0.
+- Upgraded the editor to 3.1.0-rc.1, adding preview support for MCP Description
+  0.9.1 (validation selector 0.9.1-rc.2). The default remains mcpdesc 0.9.0.
 
 ## [0.4.1] - 2026-09-10
 

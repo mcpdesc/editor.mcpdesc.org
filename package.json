@@ -1,7 +1,7 @@
 {
   "name": "live-editor",
   "private": true,
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Hosting for the MCP Toolkit Editor at editor.mcpdesc.org — consumes a portable editor build and overlays hosting concerns (security headers + optional analytics).",
   "license": "Apache-2.0",
   "type": "module",
@@ -11,6 +11,6 @@
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
-    "@cisco_open/mcptoolkit-editor-dist": "^3.0.1"
+    "@cisco_open/mcptoolkit-editor-dist": "3.1.0-rc.1"
   }
 }
