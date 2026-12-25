@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-25
+
+- Upgrade to editor 3.1.0 final and 0.9.1 support
+
 ## [0.5.0] - 2026-12-21
 
 ### Changed
